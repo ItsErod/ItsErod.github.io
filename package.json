@@ -2,7 +2,7 @@
   "name": "ethan-site",
   "type": "module",
   "version": "0.0.1",
-  "description": "Personal site for Ethan. Edit src/data/site.ts to change the copy.",
+  "description": "Personal site for Erod. Edit src/data/site.ts and src/content/notes.",
   "engines": {
     "node": ">=22.12.0"
   },

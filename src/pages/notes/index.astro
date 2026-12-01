@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import NoteList from "../../components/NoteList.astro";
+import { site } from "../../data/site";
+import { getNotes } from "../../lib/notes";
+
+const notes = await getNotes();
+const title = `Notes · ${site.name}`;
+const description = "Short notes by Erod.";
+---
+
+<Base title={title} description={description}>
+  <section class="page" aria-labelledby="notes-index-title">
+    <div class="wrap">
+      <p class="kicker">Notes</p>
+      <h1 class="page-title" id="notes-index-title">Notes</h1>
+      <p class="lede">Short posts.</p>
+      <NoteList notes={notes} />
+    </div>
+  </section>
+</Base>

@@ -1,10 +1,8 @@
 /**
- * All editable site content lives in this file.
- *
- * Search for "[Placeholder]" and replace those strings with real details.
- * Name, city, focus areas, and the two setup names below are filled in from
- * what Ethan already shared. Everything else is waiting on him.
- * Delete a card or paragraph instead of inventing a fact.
+ * Editable site content.
+ * Public projects link out. Private builds stay on the page with no repository
+ * link. Gear specs are the ones already on the site. The homelab
+ * section must stay free of addresses, hostnames, and other private details.
  */
 
 export type NavItem = {
@@ -14,10 +12,9 @@ export type NavItem = {
 
 export type Project = {
   title: string;
-  year: string;
+  meta: string;
   summary: string;
   tags: string[];
-  /** Full URL, or "" until there is a real link. */
   href: string;
   linkLabel: string;
 };
@@ -33,82 +30,122 @@ export type GearItem = {
   specs: Spec[];
 };
 
+export type StackItem = {
+  name: string;
+  detail: string;
+};
+
+export type Service = StackItem & {
+  group: string;
+};
+
 export type SocialLink = {
   label: string;
-  /** Shown under the network name. */
   handle: string;
-  /** Full profile URL. example.com is a stand-in, not a real profile. */
   href: string;
 };
 
 export const site = {
-  name: "Ethan",
+  name: "Erod",
   location: "Canada",
-  /** Canonical site URL. This is a user site, so it is served at the domain root. */
-  url: "https://itserod.github.io",
+  url: "https://erod.dev",
   description:
-    "Ethan in Canada. PC gaming, computers, and a few public projects.",
+    "Erod builds software, runs a homelab, and plays on PC. Projects, gear, and notes.",
+  imageAlt: "Erod. Software, a homelab, and PC gaming.",
 
   hero: {
-    tagline: "PC gaming and computers, from Canada.",
-    /**
-     * Topics Ethan shared. Edit or remove any that should not be on the site.
-     */
-    focuses: ["Productivity", "IT", "Computers", "PC gaming"],
-    primaryAction: { label: "View projects", href: "#projects" },
-    secondaryAction: { label: "Get in touch", href: "#contact" },
+    kicker: "Canada",
+    tagline: "I build software, run a homelab, and play on PC.",
+    roles: ["Developer", "Homelab", "PC gaming"],
   },
 
   nav: [
-    { label: "About", href: "#about" },
     { label: "Projects", href: "#projects" },
-    { label: "Setup", href: "#setup" },
+    { label: "Gear", href: "#gear" },
+    { label: "Homelab", href: "#homelab" },
+    { label: "Notes", href: "/notes/" },
     { label: "Contact", href: "#contact" },
   ] satisfies NavItem[],
 
-  about: {
-    heading: "About",
-    paragraphs: [
-      "I'm Ethan. I live in Canada, work mostly in productivity, and spend the rest of my time on IT, computers, and PC gaming.",
-      "On Steam I'm Erod. The profile thebigrod has been up since December 2016 and is level 80. Most of the hours are in Overwatch (150) and Deadlock (105), with WARDOGS next. The public summary is two PC Building Simulator icons: a GPU and a case.",
-    ],
-  },
-
   projects: {
     heading: "Projects",
-    lede: "Steam Workshop items from the public profile, and this site.",
+    index: "01",
+    lede: "Public software, private builds, and two workshop items from the Steam profile.",
     items: [
       {
-        title: "AWP 1v1 to 5v5",
-        year: "Counter-Strike 2",
+        title: "Lark",
+        meta: "3.0.6",
         summary:
-          "A Steam Workshop map. The description on the item says it was his first map, and asks what people want added.",
+          "A native desktop Discord client, built with Tauri. It aims for Discord parity, with Game Mode, clips, Go Live, a voice HUD, plugins, and themes. The latest published release is 3.0.6, for Windows and macOS. MIT.",
+        tags: ["Tauri", "TypeScript", "Rust"],
+        href: "https://github.com/ItsErod/lark",
+        linkLabel: "GitHub",
+      },
+      {
+        title: "Forever Presence",
+        meta: "1.6.0",
+        summary:
+          "A World of Warcraft Forever addon and a Windows tray companion. While you play, Discord can show your character, zone, and session stats. The addon does not read game memory. It paints a small strip of coloured squares, and the companion reads that strip.",
+        tags: ["Lua", "Python"],
+        href: "",
+        linkLabel: "Private",
+      },
+      {
+        title: "Steam client wrapper",
+        meta: "Private",
+        summary: "A custom wrapper app around the Steam client.",
+        tags: [],
+        href: "",
+        linkLabel: "",
+      },
+      {
+        title: "Discord bot custom status",
+        meta: "Private",
+        summary: "A Discord bot that sets rich custom statuses.",
+        tags: [],
+        href: "",
+        linkLabel: "",
+      },
+      {
+        title: "Deadlock respawn-tab mod",
+        meta: "Private",
+        summary: "A mod that shows respawn timers on the Tab scoreboard in Deadlock.",
+        tags: [],
+        href: "",
+        linkLabel: "",
+      },
+      {
+        title: "Remax Secure Printer",
+        meta: "1.2.15",
+        summary:
+          "Terminal installers for a Canon secure print queue. One command on macOS, and one command in an elevated PowerShell window on Windows.",
+        tags: ["Shell", "PowerShell"],
+        href: "https://github.com/ItsErod/canon-secure-print",
+        linkLabel: "GitHub",
+      },
+      {
+        title: "AWP 1v1 to 5v5",
+        meta: "Counter-Strike 2",
+        summary:
+          "A Steam Workshop map. The item description says it was my first map, and asks what people want added.",
         tags: ["Steam Workshop", "Map"],
         href: "https://steamcommunity.com/sharedfiles/filedetails/?id=1545168136",
-        linkLabel: "View on Steam",
+        linkLabel: "Steam",
       },
       {
         title: "R6S Snow Glaz",
-        year: "Wallpaper Engine",
+        meta: "Wallpaper Engine",
         summary: "A Wallpaper Engine item described as Glaz during snow combat.",
         tags: ["Steam Workshop", "Wallpaper"],
         href: "https://steamcommunity.com/sharedfiles/filedetails/?id=1403886346",
-        linkLabel: "View on Steam",
-      },
-      {
-        title: "Personal site",
-        year: "2026",
-        summary:
-          "This page. A static site for Ethan, hosted on GitHub Pages at the domain root.",
-        tags: ["Astro", "GitHub Pages"],
-        href: "https://github.com/ItsErod/ItsErod.github.io",
-        linkLabel: "View repository",
+        linkLabel: "Steam",
       },
     ] satisfies Project[],
   },
 
   gear: {
-    heading: "Setup",
+    heading: "Gear",
+    index: "02",
     lede: "A MacBook Pro for daily work, and a Windows PC for games.",
     items: [
       {
@@ -148,11 +185,50 @@ export const site = {
     ] satisfies GearItem[],
   },
 
+  homelab: {
+    heading: "Homelab",
+    index: "03",
+    lede: "A TrueNAS SCALE server at home runs the apps in Docker. Tailscale is how I reach it on my own devices. A Cloudflare Tunnel publishes the services that should be available beyond that.",
+    access: [
+      {
+        name: "Tailscale",
+        detail: "Private access from my own devices.",
+      },
+      {
+        name: "Cloudflare Tunnel",
+        detail: "A public path for the services that should be reachable.",
+      },
+    ] satisfies StackItem[],
+    host: [
+      { name: "TrueNAS SCALE", detail: "The server." },
+      { name: "Docker", detail: "Where the apps run." },
+    ] satisfies StackItem[],
+    services: [
+      { group: "Media", name: "Plex", detail: "Media playback." },
+      { group: "Media", name: "Jellyfin", detail: "Media playback." },
+      { group: "Media", name: "Tautulli", detail: "Stats for Plex." },
+      { group: "Library", name: "Sonarr", detail: "TV library." },
+      { group: "Library", name: "Radarr", detail: "Movie library." },
+      {
+        group: "Library",
+        name: "Prowlarr",
+        detail: "Indexers for Sonarr and Radarr.",
+      },
+      { group: "Photos", name: "Immich", detail: "Photo library." },
+      { group: "Monitoring", name: "Beszel", detail: "Server monitoring." },
+    ] satisfies Service[],
+  },
+
+  notes: {
+    heading: "Notes",
+    index: "04",
+    lede: "Short posts, written in markdown.",
+  },
+
   contact: {
     heading: "Contact",
-    lede: "GitHub and Steam are filled in. Email and LinkedIn are still placeholders.",
-    email: "you@example.com",
-    emailNote: "[Placeholder] Replace you@example.com with your real email.",
+    index: "05",
+    lede: "GitHub, X, and Steam.",
     socials: [
       {
         label: "GitHub",
@@ -160,14 +236,14 @@ export const site = {
         href: "https://github.com/ItsErod",
       },
       {
+        label: "X",
+        handle: "@ErodFPS",
+        href: "https://x.com/ErodFPS",
+      },
+      {
         label: "Steam",
         handle: "Erod",
         href: "https://steamcommunity.com/id/thebigrod/",
-      },
-      {
-        label: "LinkedIn",
-        handle: "[Placeholder] Add your profile URL",
-        href: "",
       },
     ] satisfies SocialLink[],
   },

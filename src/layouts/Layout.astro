@@ -5,10 +5,31 @@ import { site } from "../data/site";
 interface Props {
   title: string;
   description: string;
+  type?: "website" | "article";
+  published?: Date;
 }
 
-const { title, description } = Astro.props;
-const canonical = site.url.replace(/\/$/, "");
+const { title, description, type = "website", published } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const image = new URL("/og.png", site.url).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  url: site.url,
+  description: site.description,
+  author: {
+    "@type": "Person",
+    name: site.name,
+    alternateName: "Ethan",
+    homeLocation: {
+      "@type": "Country",
+      name: site.location,
+    },
+    sameAs: site.contact.socials.map((item) => item.href),
+  },
+};
 ---
 
 <!doctype html>
@@ -18,28 +39,37 @@ const canonical = site.url.replace(/\/$/, "");
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0c0b0a" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.imageAlt} />
+    {
+      published && (
+        <meta property="article:published_time" content={published.toISOString()} />
+      )
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={site.imageAlt} />
+    <meta name="twitter:site" content="@ErodFPS" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>
-      (function () {
-        document.documentElement.classList.add("js");
-        try {
-          var stored = localStorage.getItem("theme");
-          if (stored === "light" || stored === "dark") {
-            document.documentElement.dataset.theme = stored;
-            document.documentElement.style.colorScheme = stored;
-          }
-        } catch (error) {
-          /* Private browsing can block storage. The system theme still applies. */
-        }
-      })();
+      document.documentElement.classList.add("js");
     </script>
   </head>
   <body>
