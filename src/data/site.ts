@@ -1,7 +1,7 @@
 /**
  * Editable site content.
- * Projects are limited to public repositories and the workshop items already
- * listed here. Gear specs are the ones already on the site. The homelab
+ * Public projects link out. Private builds stay on the page with no repository
+ * link. Gear specs are the ones already on the site. The homelab
  * section must stay free of addresses, hostnames, and other private details.
  */
 
@@ -70,7 +70,7 @@ export const site = {
   projects: {
     heading: "Projects",
     index: "01",
-    lede: "Public software, plus two workshop items from the Steam profile.",
+    lede: "Public software, private builds, and two workshop items from the Steam profile.",
     items: [
       {
         title: "Lark",
@@ -80,6 +80,39 @@ export const site = {
         tags: ["Tauri", "TypeScript", "Rust"],
         href: "https://github.com/ItsErod/lark",
         linkLabel: "GitHub",
+      },
+      {
+        title: "Forever Presence",
+        meta: "1.6.0",
+        summary:
+          "A World of Warcraft Forever addon and a Windows tray companion. While you play, Discord can show your character, zone, and session stats. The addon does not read game memory. It paints a small strip of coloured squares, and the companion reads that strip.",
+        tags: ["Lua", "Python"],
+        href: "",
+        linkLabel: "Private",
+      },
+      {
+        title: "Steam client wrapper",
+        meta: "Private",
+        summary: "A custom wrapper app around the Steam client.",
+        tags: [],
+        href: "",
+        linkLabel: "",
+      },
+      {
+        title: "Discord bot custom status",
+        meta: "Private",
+        summary: "A Discord bot that sets rich custom statuses.",
+        tags: [],
+        href: "",
+        linkLabel: "",
+      },
+      {
+        title: "Deadlock respawn-tab mod",
+        meta: "Private",
+        summary: "A mod that shows respawn timers on the Tab scoreboard in Deadlock.",
+        tags: [],
+        href: "",
+        linkLabel: "",
       },
       {
         title: "Remax Secure Printer",

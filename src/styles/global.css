@@ -394,7 +394,8 @@ button {
   font-size: 1.15rem;
 }
 
-.index-row h3 a {
+.index-row h3 a,
+.title-row {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;

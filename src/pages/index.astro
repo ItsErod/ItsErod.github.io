@@ -40,11 +40,25 @@ const serviceGroups = [
                 <p class="project-meta">{project.meta}</p>
                 <div>
                   <h3>
-                    <a href={project.href} target="_blank" rel="noopener noreferrer">
-                      {project.title}
-                      <span class="go">{project.linkLabel}</span>
-                      <span class="sr-only"> (opens in a new tab)</span>
-                    </a>
+                    {
+                      project.href ? (
+                        <a
+                          class="title-row"
+                          href={project.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {project.title}
+                          <span class="go">{project.linkLabel}</span>
+                          <span class="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ) : (
+                        <span class="title-row">
+                          {project.title}
+                          {project.linkLabel && <span class="go">{project.linkLabel}</span>}
+                        </span>
+                      )
+                    }
                   </h3>
                   <p class="project-summary">{project.summary}</p>
                   {
