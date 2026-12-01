@@ -1,0 +1,34 @@
+---
+import { formatDate } from "../lib/format";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  notes: CollectionEntry<"notes">[];
+}
+
+const { notes } = Astro.props;
+---
+
+{
+  notes.length === 0 ? (
+    <p class="lede">No notes yet.</p>
+  ) : (
+    <ul class="index-list">
+      {notes.map((note) => (
+        <li>
+          <article class="index-row">
+            <time class="project-meta" datetime={note.data.pubDate.toISOString()}>
+              {formatDate(note.data.pubDate)}
+            </time>
+            <div>
+              <h3>
+                <a href={`/notes/${note.id}/`}>{note.data.title}</a>
+              </h3>
+              <p class="project-summary">{note.data.description}</p>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  )
+}
