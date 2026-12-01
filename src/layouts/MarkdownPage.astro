@@ -1,0 +1,30 @@
+---
+import Base from "./Base.astro";
+import { site } from "../data/site";
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    updated?: string;
+  };
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<Base title={`${frontmatter.title} · ${site.name}`} description={frontmatter.description}>
+  <article class="page">
+    <div class="wrap">
+      {
+        frontmatter.updated && (
+          <p class="kicker">Last updated {frontmatter.updated}</p>
+        )
+      }
+      <h1 class="page-title">{frontmatter.title}</h1>
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+  </article>
+</Base>

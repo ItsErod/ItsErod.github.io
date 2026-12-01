@@ -10,8 +10,10 @@ function hrefFor(href: string): string {
 }
 
 function isCurrent(href: string): boolean {
-  const notes = href === "/notes" || href === "/notes/";
-  return notes && (path === "/notes" || path.startsWith("/notes/"));
+  if (!href.startsWith("/")) return false;
+  const normalized = href.endsWith("/") ? href : `${href}/`;
+  const here = path.endsWith("/") ? path : `${path}/`;
+  return here === normalized || here.startsWith(normalized);
 }
 ---
 

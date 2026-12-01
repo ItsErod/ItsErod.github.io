@@ -49,20 +49,20 @@ export const site = {
   name: "Erod",
   location: "Canada",
   url: "https://erod.dev",
-  description:
-    "Erod builds software, runs a homelab, and plays on PC. Projects, gear, and notes.",
-  imageAlt: "Erod. Software, a homelab, and PC gaming.",
+  description: "Erod. Dev, homelab, gamer.",
+  imageAlt: "Erod. Dev, homelab, gamer.",
 
   hero: {
     kicker: "Canada",
-    tagline: "I build software, run a homelab, and play on PC.",
-    roles: ["Developer", "Homelab", "PC gaming"],
+    tagline: "Dev, homelab, gamer.",
   },
 
   nav: [
     { label: "Projects", href: "#projects" },
+    { label: "Gaming", href: "#gaming" },
     { label: "Gear", href: "#gear" },
     { label: "Homelab", href: "#homelab" },
+    { label: "Now", href: "/now/" },
     { label: "Notes", href: "/notes/" },
     { label: "Contact", href: "#contact" },
   ] satisfies NavItem[],
@@ -115,10 +115,10 @@ export const site = {
         linkLabel: "",
       },
       {
-        title: "Remax Secure Printer",
+        title: "Secure print release tool",
         meta: "1.2.15",
         summary:
-          "Terminal installers for a Canon secure print queue. One command on macOS, and one command in an elevated PowerShell window on Windows.",
+          "A secure print release tool. One command on macOS, and one command in an elevated PowerShell window on Windows.",
         tags: ["Shell", "PowerShell"],
         href: "https://github.com/ItsErod/canon-secure-print",
         linkLabel: "GitHub",
@@ -143,10 +143,23 @@ export const site = {
     ] satisfies Project[],
   },
 
+  gaming: {
+    heading: "Gaming",
+    index: "02",
+    lede: "World of Warcraft Forever, Call of Duty, Battlefield 6, and Overwatch.",
+    youtube: {
+      title: "YouTube",
+      summary: "Funny gaming moments.",
+      /** Replace with the channel URL. Leave blank until then. */
+      href: "",
+      linkLabel: "Channel",
+    },
+  },
+
   gear: {
     heading: "Gear",
-    index: "02",
-    lede: "A MacBook Pro for daily work, and a Windows PC for games.",
+    index: "03",
+    lede: "A MacBook Pro, and a Windows PC for games.",
     items: [
       {
         name: "MacBook Pro",
@@ -187,7 +200,7 @@ export const site = {
 
   homelab: {
     heading: "Homelab",
-    index: "03",
+    index: "04",
     lede: "A TrueNAS SCALE server at home runs the apps in Docker. Tailscale is how I reach it on my own devices. A Cloudflare Tunnel publishes the services that should be available beyond that.",
     access: [
       {
@@ -221,13 +234,13 @@ export const site = {
 
   notes: {
     heading: "Notes",
-    index: "04",
+    index: "05",
     lede: "Short posts, written in markdown.",
   },
 
   contact: {
     heading: "Contact",
-    index: "05",
+    index: "06",
     lede: "GitHub, X, and Steam.",
     socials: [
       {

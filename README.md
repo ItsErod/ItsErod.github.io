@@ -1,6 +1,6 @@
 # Erod
 
-Personal site for Erod: projects, gear, a homelab, and markdown notes. It is a static site, published to GitHub Pages and meant to be served at [https://erod.dev](https://erod.dev).
+Personal site for Erod: projects, gaming, gear, a homelab, a now page, and markdown notes. It is a static site, published to GitHub Pages and meant to be served at [https://erod.dev](https://erod.dev).
 
 ## Run it locally
 
@@ -24,9 +24,19 @@ The built files are in `dist/`.
 
 Visible copy for the home page lives in [`src/data/site.ts`](src/data/site.ts).
 
-- Projects, gear, the homelab stack, and contact links are in that file.
+- Projects, gaming, gear, the homelab stack, and contact links are in that file.
+- The YouTube card uses `gaming.youtube.href`. Leave it blank until the channel URL is ready, then paste the full URL there.
 - Keep the homelab section free of IP addresses, hostnames, and other private network details.
-- Do not add an email address or a phone number.
+- Do not name an employer, and do not add an email address or a phone number.
+- Do not link to a Plex hub.
+
+## Photo
+
+The hero shows an E until a photo is added. Put the picture at [`public/me.jpg`](public/me.jpg) and rebuild. That one file replaces the initial. Use a jpg, and keep the name `me.jpg`.
+
+## Now
+
+[`src/pages/now.md`](src/pages/now.md) is the `/now` page. Edit the list there. `updated` in the top of the file is the "Last updated" line.
 
 ## Notes
 
